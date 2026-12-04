@@ -2070,7 +2070,11 @@
       const input = document.getElementById('fileInput');
       const labelText = document.getElementById('fileNameText');
       if (input.files.length > 0) {
-        labelText.innerHTML = `<span style="color:var(--ps5-accent)">${input.files[0].name}</span>`;
+        labelText.replaceChildren();
+        const fileName = document.createElement('span');
+        fileName.style.color = 'var(--ps5-accent)';
+        fileName.textContent = input.files[0].name;
+        labelText.appendChild(fileName);
       }
     }
 
